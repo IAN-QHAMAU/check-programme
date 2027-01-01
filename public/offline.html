@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offline | Check Programme</title>
+    <script>
+      try { const t = localStorage.getItem("theme"); if (t === "dark" || t === "auto") document.documentElement.dataset.theme = t; } catch {}
+    </script>
+    <style>
+      :root { color-scheme: light; }
+      :root[data-theme="dark"] { color-scheme: dark; }
+      :root[data-theme="auto"] { color-scheme: light dark; }
+      body {
+        margin: 0 auto; padding: 24px 20px; max-width: 400px; min-height: 100dvh; box-sizing: border-box;
+        display: grid; align-content: center; gap: 16px; font: 1rem/1.5 system-ui, sans-serif;
+        background: light-dark(#f6f8fc, #0f1320); color: light-dark(#131a2b, #eef1f8);
+      }
+      h1 { margin: 0; font-size: 2.5rem; line-height: 1.05; letter-spacing: -0.03em; }
+      p { margin: 0; color: light-dark(#566078, #a7b0c6); }
+      a {
+        margin-top: 8px; min-height: 48px; display: grid; place-items: center; border-radius: 10px;
+        font-weight: 600; text-decoration: none;
+        background: light-dark(#2f45e0, #aab7ff); color: light-dark(#ffffff, #10152a);
+      }
+      a:focus-visible { outline: 3px solid light-dark(#2f45e0, #aab7ff); outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <img src="/crew/moon-asleep.webp" alt="" width="160" height="160" />
+    <h1>You are offline.</h1>
+    <p>The daily checks run on the server, so they carry on without this device.</p>
+    <a href="/">Try again</a>
+  </body>
+</html>
